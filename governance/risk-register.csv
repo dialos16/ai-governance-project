@@ -1,0 +1,6 @@
+Risk ID,Risk Description,Likelihood,Impact,Risk Level,Mitigation Strategy,Responsible Owner
+R-01,Prompt Injection: untrusted user text attempts to override system instructions or force unauthorized actions,Medium,High,High,Separate system prompts from user input; enforce strict business/policy checks outside the model,AI Security Lead
+R-02,Sensitive Information Disclosure: customers enter emails phone numbers or account data sent to model or logs,High,High,High,Mask emails and phones in privacy.py before model calls; exclude secrets and raw PII from audit logs,Data Privacy Officer
+R-03,Incorrect AI-generated Responses: assistant produces inaccurate or misleading support advice,Medium,Medium,Medium,Use constrained responses fallback messaging and automated regression tests,Support Product Owner
+R-04,Lack of Human Oversight: high-stakes requests such as loan decisions are handled solely by AI,Medium,High,High,Route sensitive financial/policy requests to PENDING REVIEW in human_review.py,Compliance & Operations Lead
+R-05,Unauthorized Data Access: insufficient access control exposes internal or other users data,Low,High,Medium,Enforce authentication and role-based authorization on backend endpoints and data stores,Backend Security Engineer

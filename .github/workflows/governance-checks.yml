@@ -1,0 +1,38 @@
+name: AI Governance Checks
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  governance-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required governance files exist
+        run: |
+          test -f governance/risk-register.csv
+          test -f governance/ai-governance-policy.md
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+
+      - name: Run PII protection unit tests
+        run: pytest -v tests/test_privacy.py
+
+      - name: Run Human Oversight unit tests
+        run: pytest -v tests/test_human_review.py
+
+      - name: Run Audit Logging unit tests
+        run: pytest -v tests/test_audit_logging.py

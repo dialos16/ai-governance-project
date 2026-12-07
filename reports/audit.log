@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-07T15:36:59.846228+00:00", "event_type": "USER_REQUEST_RECEIVED", "details": {"message_length": 36}}
+{"timestamp": "2026-12-07T15:36:59.849705+00:00", "event_type": "HUMAN_REVIEW_REQUESTED", "details": {"status": "PENDING REVIEW", "governance_control": "human_oversight"}}
+{"timestamp": "2026-12-07T15:36:59.854965+00:00", "event_type": "USER_REQUEST_RECEIVED", "details": {"message_length": 35}}
+{"timestamp": "2026-12-07T15:36:59.857371+00:00", "event_type": "AI_RESPONSE_GENERATED", "details": {"status": "COMPLETED"}}
